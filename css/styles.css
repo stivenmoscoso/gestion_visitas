@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --tk-navy: #0B1B54;
+    --tk-navy-hover: #132873;
+    --tk-cyan: #0096C7;
+    --tk-surface: #FFFFFF;
+    --tk-surface-alt: #F8FAFC;
+    --tk-bg: #F6F8FA;
+    --tk-border: #E2E8F0;
+    --tk-text: #0F172A;
+    --tk-text-muted: #64748B;
+    --tk-input-bg: #FFFFFF;
+    --tk-input-border: #CBD5E1;
+}
+
+/* MODO OSCURO (NIGHT MODE) */
+body.dark-mode {
+    --tk-navy: #3B82F6;
+    --tk-navy-hover: #2563EB;
+    --tk-cyan: #38BDF8;
+    --tk-surface: #111827;
+    --tk-surface-alt: #1F2937;
+    --tk-bg: #0B0F19;
+    --tk-border: #1E293B;
+    --tk-text: #F1F5F9;
+    --tk-text-muted: #94A3B8;
+    --tk-input-bg: #0F172A;
+    --tk-input-border: #334155;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--tk-bg);
+    color: var(--tk-text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Header */
+.tk-header {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--tk-border);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.dark-mode .tk-header {
+    background: rgba(11, 15, 25, 0.88);
+    border-bottom-color: var(--tk-border);
+}
+
+/* Tarjetas */
+.tk-card {
+    background: var(--tk-surface);
+    border: 1px solid var(--tk-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Ajustes automáticos de textos y fondos Tailwind en modo oscuro */
+body.dark-mode .text-slate-900,
+body.dark-mode .text-slate-800 {
+    color: #F1F5F9 !important;
+}
+
+body.dark-mode .text-slate-700,
+body.dark-mode .text-slate-600 {
+    color: #CBD5E1 !important;
+}
+
+body.dark-mode .text-slate-500,
+body.dark-mode .text-slate-400 {
+    color: #94A3B8 !important;
+}
+
+body.dark-mode .bg-slate-50 {
+    background-color: #161F30 !important;
+}
+
+body.dark-mode .bg-white {
+    background-color: #111827 !important;
+}
+
+body.dark-mode .border-slate-100,
+body.dark-mode .border-slate-200,
+body.dark-mode .border-slate-300 {
+    border-color: #1E293B !important;
+}
+
+body.dark-mode .divide-slate-100> :not([hidden])~ :not([hidden]) {
+    border-color: #1E293B !important;
+}
+
+/* Inputs */
+.tk-input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--tk-text);
+    background-color: var(--tk-input-bg);
+    border: 1px solid var(--tk-input-border);
+    border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.tk-input:focus {
+    outline: none;
+    border-color: var(--tk-navy);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Tabs segmented control */
+.tab-group {
+    background-color: #F1F5F9;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--tk-border);
+}
+
+body.dark-mode .tab-group {
+    background-color: #0F172A;
+    border-color: #1E293B;
+}
+
+.tab-btn {
+    color: var(--tk-text-muted);
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+    color: var(--tk-text);
+}
+
+.tab-active {
+    background-color: #FFFFFF;
+    color: #0B1B54;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+body.dark-mode .tab-active {
+    background-color: #1E293B;
+    color: #F8FAFC;
+    box-shadow: none;
+}
+
+/* Semáforos adaptados a modo claro y oscuro */
+.semaforo-ring-optimo {
+    background: #ECFDF5;
+    border: 2px solid #10B981;
+    color: #065F46;
+}
+
+.semaforo-ring-advertencia {
+    background: #FFFBEB;
+    border: 2px solid #F59E0B;
+    color: #92400E;
+}
+
+.semaforo-ring-critico {
+    background: #FFF1F2;
+    border: 2px solid #E11D48;
+    color: #9F1239;
+}
+
+body.dark-mode .semaforo-ring-optimo {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34D399;
+}
+
+body.dark-mode .semaforo-ring-advertencia {
+    background: rgba(245, 158, 11, 0.12);
+    color: #FBBF24;
+}
+
+body.dark-mode .semaforo-ring-critico {
+    background: rgba(244, 63, 94, 0.12);
+    color: #FB7185;
+}
+
+/* Botones */
+.btn-primary {
+    background-color: var(--tk-navy);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--tk-navy-hover);
+}
+
+.btn-secondary {
+    background-color: var(--tk-surface);
+    color: var(--tk-text);
+    border: 1px solid var(--tk-input-border);
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--tk-surface-alt);
+}
+
+/* Etiquetas y filas de checklist */
+.section-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tk-text-muted);
+}
+
+.field-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #334155;
+    margin-bottom: 0.35rem;
+}
+
+body.dark-mode .field-label {
+    color: #CBD5E1;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--tk-border);
+    background-color: var(--tk-surface);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.check-row:hover {
+    background-color: var(--tk-surface-alt);
+}
+
+.check-row input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--tk-navy);
+    cursor: pointer;
+}
+
+body.dark-mode .check-row.bg-rose-50\/40 {
+    background-color: rgba(244, 63, 94, 0.08) !important;
+    border-color: rgba(244, 63, 94, 0.3) !important;
+}
+
+body.dark-mode .text-rose-900 {
+    color: #FDA4AF !important;
+}
+
+/* Mantener fondo blanco en el lienzo de firma para que la tinta azul/negra se vea siempre nítida */
+body.dark-mode #firma_contenedor {
+    background-color: #FFFFFF !important;
+    border-color: #475569 !important;
+}

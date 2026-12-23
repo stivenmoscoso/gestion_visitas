@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gestión de Visitas IT | Teknología</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="pb-16">
+
+    <!-- HEADER LIMPIO -->
+    <header class="tk-header sticky top-0 z-50">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 h-auto py-3 lg:py-0 lg:h-16 flex flex-col lg:flex-row justify-between items-center gap-3">
+
+            <div class="flex items-center justify-between w-full lg:w-auto gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="image_779edc.png" alt="Teknología" class="h-7 w-auto object-contain"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-[#0B1B54] font-bold text-base tracking-tight">Teknología</span>
+                    <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+                    <div class="hidden sm:block">
+                        <p class="text-sm font-semibold text-slate-900 leading-none">Visitas Técnicas IT</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-none">Soporte Regional · Auditoría de Racks
+                        </p>
+                    </div>
+                </div>
+                <button type="button" id="btn_toggle_theme" class="btn-secondary px-2.5 py-1.5 text-xs shrink-0"
+                    title="Cambiar tema">
+                    Modo oscuro
+                </button>
+
+                <!-- Segmented control -->
+                <div class="tab-group flex items-center lg:ml-4">
+                    <button type="button" id="tab_btn_form" class="tab-btn tab-active px-3 py-1.5 text-xs">
+                        Inspección
+                    </button>
+                    <button type="button" id="tab_btn_dash" class="tab-btn px-3 py-1.5 text-xs">
+                        Estadísticas <span
+                            class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold"
+                            id="contador_visitas_tab">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contexto de la visita -->
+            <div id="header_inputs_visita" class="grid grid-cols-3 sm:flex items-center gap-2 w-full lg:w-auto">
+                <input id="tienda" list="lista_tiendas" type="text" placeholder="Sede (Ej: KTPOB)"
+                    oninput="this.value = this.value.toUpperCase()"
+                    class="tk-input col-span-1 sm:w-36 !py-1.5 !text-xs font-semibold uppercase tracking-wide">
+                <datalist id="lista_tiendas"></datalist>
+                <input id="fecha" type="date" class="tk-input col-span-1 sm:w-32 !py-1.5 !text-xs">
+                <input id="hora" type="time" class="tk-input col-span-1 sm:w-24 !py-1.5 !text-xs">
+            </div>
+        </div>
+    </header>
+
+    <!-- VISTA 1: FORMULARIO -->
+    <main id="vista_formulario" class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- COLUMNA PRINCIPAL -->
+        <section class="lg:col-span-8 space-y-5">
+
+            <!-- 1. WI-FI -->
+            <div class="tk-card p-5 sm:p-6">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                    <div>
+                        <p class="section-eyebrow">Sección 01</p>
+                        <h2 class="text-base font-semibold text-slate-900 mt-0.5">Conectividad y Red Wi-Fi</h2>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs font-medium text-slate-600">¿Cuenta con Wi-Fi?</span>
+                        <div class="tab-group inline-flex">
+                            <button type="button" id="btn_wifi_si"
+                                class="px-3 py-1 text-xs font-semibold rounded bg-[#0B1B54] text-white">Sí</button>
+                            <button type="button" id="btn_wifi_no"
+                                class="px-3 py-1 text-xs font-medium rounded text-slate-600">No</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div>
+                        <label class="field-label">Subida (Mbps)</label>
+                        <input id="wifi_carga" type="number" step="any" placeholder="15" class="tk-input">
+                    </div>
+                    <div>
+                        <label class="field-label">Bajada (Mbps)</label>
+                        <input id="wifi_descarga" type="number" step="any" placeholder="30" class="tk-input">
+                    </div>
+                    <div>
+                        <label class="field-label">Latencia (ms)</label>
+                        <input id="wifi_latencia" type="number" step="any" placeholder="22" class="tk-input">
+                    </div>
+                    <div>
+                        <label class="field-label">Señal (dBm)</label>
+                        <input id="wifi_senal" type="number" step="any" placeholder="-55" class="tk-input">
+                    </div>
+                    <div class="col-span-2 sm:col-span-4">
+                        <label class="field-label">Observaciones de cobertura e interferencias</label>
+                        <textarea id="wifi_cobertura" rows="2"
+                            placeholder="Indique si existen zonas con pérdida de señal..." class="tk-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. CENTRO DE CÓMPUTO Y RACK -->
+            <div class="tk-card p-5 sm:p-6 space-y-6">
+                <div class="pb-4 border-b border-slate-100">
+                    <p class="section-eyebrow">Sección 02</p>
+                    <h2 class="text-base font-semibold text-slate-900 mt-0.5">Auditoría de Centro de Cómputo y Rack</h2>
+                </div>
+
+                <!-- Condiciones físicas -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-700 mb-3">Condiciones físicas y equipos principales</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div>
+                            <label class="field-label">Piso</label>
+                            <select id="aseo_piso" class="tk-input">
+                                <option value="Bueno">Bueno</option>
+                                <option value="Mal Estado">Mal Estado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Pintura</label>
+                            <select id="aseo_pintura" class="tk-input">
+                                <option value="Bueno">Bueno</option>
+                                <option value="Mal Estado">Mal Estado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Puerta</label>
+                            <select id="puerta_estado" class="tk-input">
+                                <option value="Buena">Buena</option>
+                                <option value="Mal Estado">Mal Estado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Iluminación</label>
+                            <select id="iluminacion_estado" class="tk-input">
+                                <option value="Buena">Buena</option>
+                                <option value="Mal Estado">Mal Estado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Estado del Rack</label>
+                            <select id="estado_rack" class="tk-input">
+                                <option value="Bueno">Bueno</option>
+                                <option value="Mal Estado">Mal Estado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Servidores</label>
+                            <select id="estado_servidores" class="tk-input">
+                                <option value="Bueno">Bueno</option>
+                                <option value="Mal Estado">Mal Estado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">UPS</label>
+                            <select id="ups_estado" class="tk-input">
+                                <option value="Buena">Buena</option>
+                                <option value="Mal Estado">Mal Estado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Planta eléctrica</label>
+                            <select id="planta_electrica" class="tk-input">
+                                <option value="Buena">Buena</option>
+                                <option value="Mal Estado">Mal Estado</option>
+                                <option value="N/A">N/A</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seguridad y mantenimiento -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h3 class="text-xs font-semibold text-slate-700 mb-3">Seguridad, inventario y fechas de
+                        mantenimiento</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="field-label">Extintor</label>
+                            <select id="extintor_estado" class="tk-input">
+                                <option value="Existe - Cargado">Existe - Cargado</option>
+                                <option value="Existe - Vencido">Existe - Vencido</option>
+                                <option value="No Existe">No Existe</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Vencimiento extintor</label>
+                            <input id="extintor_vencimiento" type="date" class="tk-input">
+                        </div>
+                        <div>
+                            <label class="field-label">Cámara de intrusos</label>
+                            <select id="camara_intrusos" class="tk-input">
+                                <option value="No Existe">No Existe</option>
+                                <option value="Interna">Interna</option>
+                                <option value="Externa">Externa</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Últ. mant. UPS</label>
+                            <input id="ups_ult_mant" type="date" class="tk-input">
+                        </div>
+                        <div>
+                            <label class="field-label">Últ. mant. Aire acond.</label>
+                            <input id="aire_ult_mant" type="date" class="tk-input">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="field-label">En Rack</label>
+                                <input id="equipos_en_rack" type="number" min="0" value="0" class="tk-input">
+                            </div>
+                            <div>
+                                <label class="field-label">Fuera Rack</label>
+                                <input id="equipos_fuera_rack" type="number" min="0" value="0" class="tk-input">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de verificación -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-700 mb-3">Controles operativos y alertas</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label class="check-row"><input id="rack_bitacora" type="checkbox" checked><span
+                                class="text-xs font-medium text-slate-700">Bitácora de accesos al día</span></label>
+                        <label class="check-row"><input id="control_acceso" type="checkbox" checked><span
+                                class="text-xs font-medium text-slate-700">Control de acceso / llave</span></label>
+                        <label class="check-row"><input id="sistema_incendios" type="checkbox" checked><span
+                                class="text-xs font-medium text-slate-700">Sistema contra incendios</span></label>
+                        <label class="check-row"><input id="cableado_peinar" type="checkbox"><span
+                                class="text-xs font-medium text-slate-700">Requiere peinar cableado</span></label>
+                        <label class="check-row"><input id="cableado_marquillar" type="checkbox"><span
+                                class="text-xs font-medium text-slate-700">Requiere marquillar cableado</span></label>
+                        <label class="check-row border-rose-200 bg-rose-50/40"><input id="aire_fallas"
+                                type="checkbox"><span class="text-xs font-medium text-rose-900">Fallas en aire
+                                acondicionado</span></label>
+                        <label class="check-row border-rose-200 bg-rose-50/40"><input id="alarmas_servidores"
+                                type="checkbox"><span class="text-xs font-medium text-rose-900">Alarmas activas en
+                                servidores</span></label>
+                        <label class="check-row border-rose-200 bg-rose-50/40"><input id="alarmas_switches"
+                                type="checkbox"><span class="text-xs font-medium text-rose-900">Alarmas en switches /
+                                router</span></label>
+                        <label class="check-row border-rose-200 bg-rose-50/40 sm:col-span-2"><input
+                                id="cajas_inflamables" type="checkbox"><span
+                                class="text-xs font-medium text-rose-900">Presencia de cajas o elementos
+                                inflamables</span></label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">Hallazgos físicos del Centro de Cómputo</label>
+                    <textarea id="rack_observaciones" rows="2"
+                        placeholder="Detalles de cableado, temperatura, custodia de llave..."
+                        class="tk-input"></textarea>
+                </div>
+
+                <!-- Evidencia fotográfica -->
+                <div class="pt-5 border-t border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-900">Evidencia fotográfica</h3>
+                            <p class="text-xs text-slate-500">Las imágenes se comprimen automáticamente antes de
+                                guardarse.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="foto_categoria" class="tk-input !w-auto !py-1.5 !text-xs font-medium">
+                                <option value="Foto Rack Frontal">Rack frontal</option>
+                                <option value="Foto Servidores">Servidores</option>
+                                <option value="Foto UPS/Aire">UPS / Aire</option>
+                                <option value="Foto Bitácora">Bitácora</option>
+                                <option value="Foto Hallazgo">Hallazgo crítico</option>
+                            </select>
+                            <label
+                                class="btn-primary cursor-pointer px-3.5 py-1.5 text-xs shrink-0 inline-flex items-center gap-1.5">
+                                <span>Adjuntar foto</span>
+                                <input id="input_foto_rack" type="file" accept="image/*" capture="environment" multiple
+                                    class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                    <div id="galeria_fotos_rack"
+                        class="grid grid-cols-2 sm:grid-cols-4 gap-3 min-h-[76px] bg-slate-50 p-3 rounded-xl border border-dashed border-slate-300">
+                        <p class="col-span-2 sm:col-span-4 text-center text-xs text-slate-400 self-center py-3">No hay
+                            fotografías adjuntas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. CAJAS POS -->
+            <div class="tk-card p-5 sm:p-6">
+                <div class="pb-4 mb-5 border-b border-slate-100">
+                    <p class="section-eyebrow">Sección 03</p>
+                    <h2 class="text-base font-semibold text-slate-900 mt-0.5">Frente de Cajas (POS)</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div><label class="field-label">Surepos</label><select id="caja_surepos" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div><label class="field-label">CPU Caja</label><select id="caja_cpu" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div><label class="field-label">Escáner</label><select id="caja_escaner" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div><label class="field-label">Pistola</label><select id="caja_pistola" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div><label class="field-label">Impresora térmica</label><select id="caja_termica" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div><label class="field-label">Impresora láser</label><select id="caja_laser" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div class="col-span-2 sm:col-span-3">
+                        <label class="field-label">Observaciones de los cajeros</label>
+                        <textarea id="observaciones_cajeros" rows="2"
+                            placeholder="Reportes de fallas, lentitud o periféricos..." class="tk-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. EQUIPOS MÓVILES -->
+            <div class="tk-card p-5 sm:p-6">
+                <div class="pb-4 mb-5 border-b border-slate-100">
+                    <p class="section-eyebrow">Sección 04</p>
+                    <h2 class="text-base font-semibold text-slate-900 mt-0.5">Equipos Móviles y Administrativos</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div><label class="field-label">Tabletas</label><select id="estado_tabletas" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Requiere Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div><label class="field-label">PDAs (Handhelds)</label><select id="estado_pdas" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Requiere Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div><label class="field-label">PCs Administrativos</label><select id="estado_pcs" class="tk-input">
+                            <option value="Óptimo">Óptimo</option>
+                            <option value="Mantenimiento">Requiere Mantenimiento</option>
+                            <option value="Crítico">Crítico / Inoperativo</option>
+                        </select></div>
+                    <div class="sm:col-span-3">
+                        <label class="field-label">Observaciones de dispositivos</label>
+                        <textarea id="equipos_observaciones" rows="2"
+                            placeholder="Detalles de hardware, baterías, lectores..." class="tk-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. VALIDACIÓN Y FIRMA -->
+            <div class="tk-card p-5 sm:p-6 space-y-4">
+                <div class="pb-4 border-b border-slate-100">
+                    <p class="section-eyebrow">Sección 05</p>
+                    <h2 class="text-base font-semibold text-slate-900 mt-0.5">Validación y Conformidad del Jefe de
+                        Tienda</h2>
+                </div>
+                <div>
+                    <label class="field-label">Notas o solicitudes del encargado</label>
+                    <textarea id="notas_encargado" rows="2"
+                        placeholder="Requerimientos de insumos, tickets pendientes..." class="tk-input"></textarea>
+                </div>
+                <div>
+                    <label class="field-label">Nombre completo de quien valida <span
+                            class="text-rose-500">*</span></label>
+                    <input id="nombre_firma" type="text" placeholder="Ej: Carlos Mario Restrepo" class="tk-input">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="field-label !mb-0">Firma digital <span class="text-rose-500">*</span></label>
+                        <span id="firma_estado" class="text-[11px] font-medium text-amber-600">Pendiente de firma</span>
+                    </div>
+                    <div id="firma_contenedor"
+                        class="border border-dashed border-slate-300 rounded-xl bg-slate-50 overflow-hidden">
+                        <canvas id="firma_canvas" class="w-full h-44 block cursor-crosshair touch-none"></canvas>
+                    </div>
+                    <div class="mt-2 flex justify-between items-center">
+                        <span class="text-[11px] text-slate-400">Firme con el mouse, dedo o puntero.</span>
+                        <button type="button" id="btn_limpiar_firma" class="btn-secondary px-3 py-1 text-xs">Limpiar
+                            trazo</button>
+                    </div>
+                </div>
+                <div class="pt-2">
+                    <button type="button" data-action="guardar" class="btn-primary w-full py-3 text-sm">
+                        Guardar registro de visita
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL LATERAL -->
+        <aside class="lg:col-span-4">
+            <div class="lg:sticky lg:top-22 space-y-5">
+
+                <!-- Resumen de estado -->
+                <div class="tk-card p-5">
+                    <p class="section-eyebrow mb-3">Diagnóstico en tiempo real</p>
+                    <div class="flex items-center gap-4 pb-5 mb-4 border-b border-slate-100">
+                        <div id="semaforo_circulo"
+                            class="w-20 h-20 rounded-2xl semaforo-ring-optimo flex items-center justify-center shrink-0 transition-colors">
+                            <span id="semaforo_texto" class="font-bold text-xs tracking-wide">ÓPTIMO</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">Estado global</p>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Calculado según el peor resultado
+                                entre los módulos evaluados.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 mb-5">
+                        <div class="flex items-center justify-between text-xs py-1">
+                            <span class="text-slate-600 font-medium">Red Wi-Fi</span>
+                            <span id="badge_wifi"
+                                class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-white uppercase">ÓPTIMO</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs py-1">
+                            <span class="text-slate-600 font-medium">Centro de Cómputo</span>
+                            <span id="badge_rack"
+                                class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-white uppercase">ÓPTIMO</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs py-1">
+                            <span class="text-slate-600 font-medium">Frente de Cajas</span>
+                            <span id="badge_cajas"
+                                class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-white uppercase">ÓPTIMO</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs py-1">
+                            <span class="text-slate-600 font-medium">Equipos Móviles</span>
+                            <span id="badge_equipos"
+                                class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-white uppercase">ÓPTIMO</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs py-1 border-t border-slate-100 pt-2.5">
+                            <span class="text-slate-600 font-medium">Evidencias adjuntas</span>
+                            <span id="badge_fotos"
+                                class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">0</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <button type="button" data-action="guardar" class="btn-primary w-full py-2.5 text-sm">Guardar
+                            visita</button>
+                        <button type="button" id="btn_recalcular" class="btn-secondary w-full py-2 text-xs">Recalcular
+                            estado</button>
+                    </div>
+                </div>
+
+                <!-- Entregables -->
+                <div class="tk-card p-5 space-y-2.5">
+                    <p class="section-eyebrow mb-2">Entregables</p>
+                    <button type="button" id="btn_excel"
+                        class="btn-secondary w-full flex items-center justify-between px-3.5 py-2.5 text-xs !text-emerald-800 !border-emerald-200 !bg-emerald-50/60 hover:!bg-emerald-50">
+                        <span>Exportar reporte Excel (.xlsx)</span>
+                        <span class="text-emerald-700 font-semibold">↓</span>
+                    </button>
+                    <button type="button" id="btn_correo"
+                        class="btn-secondary w-full flex items-center justify-between px-3.5 py-2.5 text-xs">
+                        <span>Resumen ejecutivo para correo</span>
+                        <span class="text-slate-400">→</span>
+                    </button>
+                    <button type="button" id="btn_ppt"
+                        class="btn-secondary w-full flex items-center justify-between px-3.5 py-2.5 text-xs">
+                        <span>Estructura de diapositivas PPT</span>
+                        <span class="text-slate-400">→</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- VISTA 2: DASHBOARD -->
+    <section id="vista_dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="tk-card p-5">
+                <p class="section-eyebrow">Total visitas</p>
+                <p id="kpi_total" class="text-3xl font-bold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="tk-card p-5">
+                <p class="section-eyebrow !text-emerald-700">Óptimas</p>
+                <p id="kpi_optimo" class="text-3xl font-bold text-emerald-700 mt-1">0</p>
+            </div>
+            <div class="tk-card p-5">
+                <p class="section-eyebrow !text-amber-700">Advertencia</p>
+                <p id="kpi_advertencia" class="text-3xl font-bold text-amber-600 mt-1">0</p>
+            </div>
+            <div class="tk-card p-5">
+                <p class="section-eyebrow !text-rose-700">Críticas</p>
+                <p id="kpi_critico" class="text-3xl font-bold text-rose-600 mt-1">0</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="tk-card p-5">
+                <h3 class="text-sm font-semibold text-slate-900 mb-4">Distribución por estado global</h3>
+                <div class="h-64 flex justify-center"><canvas id="chart_estados"></canvas></div>
+            </div>
+            <div class="tk-card p-5">
+                <h3 class="text-sm font-semibold text-slate-900 mb-4">Velocidad Wi-Fi promedio (Mbps)</h3>
+                <div class="h-64"><canvas id="chart_wifi"></canvas></div>
+            </div>
+        </div>
+
+        <div class="tk-card overflow-hidden">
+            <div class="flex justify-between items-center px-5 py-4 border-b border-slate-100">
+                <h3 class="text-sm font-semibold text-slate-900">Historial reciente de visitas</h3>
+                <button type="button" id="btn_limpiar_hist"
+                    class="text-xs text-rose-600 hover:underline font-medium">Limpiar historial</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr
+                            class="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px] border-b border-slate-200">
+                            <th class="px-5 py-3 font-semibold">Fecha</th>
+                            <th class="px-5 py-3 font-semibold">Tienda</th>
+                            <th class="px-5 py-3 font-semibold">Global</th>
+                            <th class="px-5 py-3 font-semibold">Wi-Fi</th>
+                            <th class="px-5 py-3 font-semibold">Rack</th>
+                            <th class="px-5 py-3 font-semibold">Fotos</th>
+                            <th class="px-5 py-3 font-semibold">Valida</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla_historial_body" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE ENTREGABLES -->
+    <div id="modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div
+            class="bg-white w-full max-w-2xl rounded-xl shadow-2xl border border-slate-200 flex flex-col max-h-[90vh] overflow-hidden">
+            <div class="px-5 py-3.5 flex justify-between items-center border-b border-slate-200">
+                <h3 id="modal_titulo" class="font-semibold text-sm text-slate-900"></h3>
+                <button type="button" id="btn_modal_cerrar_x"
+                    class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 bg-slate-50/50">
+                <div id="modal_preview_html"
+                    class="hidden w-full p-4 bg-white border border-slate-200 rounded-lg text-sm"></div>
+                <textarea id="modal_texto" readonly
+                    class="hidden w-full h-80 p-3 bg-white border border-slate-200 rounded-lg font-mono text-xs focus:outline-none"></textarea>
+            </div>
+            <div class="px-5 py-3 border-t border-slate-200 bg-white flex justify-end gap-2">
+                <button type="button" id="btn_modal_copiar" class="btn-primary text-xs px-4 py-2">Copiar
+                    contenido</button>
+                <button type="button" id="btn_modal_cerrar" class="btn-secondary text-xs px-4 py-2">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="tk_toast" class="hidden"></div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
