@@ -122,7 +122,8 @@ function redimensionarCanvas() {
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#0B1B54';
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2.5;
 
     if (respaldo) {
         ctx.drawImage(respaldo, 0, 0, respaldo.width, respaldo.height, 0, 0, rect.width, rect.height);
@@ -163,7 +164,8 @@ export function limpiarFirma() {
     if (!canvas || !ctx) return;
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.restore();
     haDibujado = false;
     actualizarEstadoFirma(false);
@@ -175,5 +177,12 @@ export function tieneFirma() {
 
 export function obtenerFirmaBase64() {
     if (!canvas || !haDibujado) return '';
-    return canvas.toDataURL('image/png');
+    const temp = document.createElement('canvas');
+    temp.width = canvas.width;
+    temp.height = canvas.height;
+    const tCtx = temp.getContext('2d');
+    tCtx.fillStyle = '#FFFFFF';
+    tCtx.fillRect(0, 0, temp.width, temp.height);
+    tCtx.drawImage(canvas, 0, 0);
+    return temp.toDataURL('image/png');
 }
