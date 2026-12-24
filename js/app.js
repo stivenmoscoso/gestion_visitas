@@ -92,11 +92,13 @@ function construirPayload() {
     const tienda = (document.getElementById('tienda').value || '').trim().toUpperCase();
     const fecha = document.getElementById('fecha').value;
 
+
     return {
         ID_Visita: `VIS-${tienda || 'SIN'}-${fecha.replace(/-/g, '')}-${Date.now().toString().slice(-4)}`,
         Tienda: tienda,
         Fecha: fecha,
         Hora: document.getElementById('hora').value,
+        Ingeniero_IT: (document.getElementById('nombre_ingeniero')?.value || '').trim(),
         Estado_Global: document.getElementById('semaforo_texto').innerText,
         Estado_WiFi: document.getElementById('badge_wifi').innerText,
         Estado_Rack: document.getElementById('badge_rack').innerText,
@@ -122,12 +124,21 @@ function construirPayload() {
 
 function guardarRegistro() {
     const tienda = document.getElementById('tienda').value.trim();
-    const firmante = document.getElementById('nombre_firma').value.trim();
+    const ingeniero = (document.getElementById('nombre_ingeniero')?.value || '').trim();
     if (!tienda) {
         mostrarToast('⚠️ Ingresa el ID de la Tienda (Ej: KTPOB).', 'warn');
         document.getElementById('tienda').focus();
         return;
     }
+
+    if (!ingeniero) {
+        mostrarToast('Ingresa tu nombre como responsable del reporte.', 'warn');
+        document.getElementById('nombre_ingeniero').focus();
+        return;
+    }
+    localStorage.setItem('tk_ultimo_ingeniero', ingeniero);
+    const firmante = document.getElementById('nombre_firma').value.trim();
+
     if (!firmante) {
         mostrarToast('⚠️ Ingresa el nombre de quien valida la visita.', 'warn');
         document.getElementById('nombre_firma').focus();
@@ -222,6 +233,11 @@ async function copiarModal() {
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    const ultimoIng = localStorage.getItem('tk_ultimo_ingeniero');
+    if (ultimoIng && document.getElementById('nombre_ingeniero')) {
+        document.getElementById('nombre_ingeniero').value = ultimoIng;
+    }
+
     // Control de Modo Oscuro (Night Mode)
     const btnTheme = document.getElementById('btn_toggle_theme');
     const aplicarTema = (oscuro) => {
@@ -296,7 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.removeItem(STORAGE_KEY);
         actualizarContador();
         renderizarDashboard([]);
-        mostrarToast('🗑️ Historial local limpiado.');
+        mostrarToast('Historial local limpiado.');
     });
 
     inicializarEvidencias();

@@ -25,10 +25,10 @@ export function generarHtmlCorreo(p) {
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin:12px 0;">
             <p style="margin:0 0 8px 0;"><b>ESTADO GLOBAL:</b> ${badge(p.Estado_Global)}</p>
             <ul style="list-style:none;padding:0;margin:0;">
-                <li>📶 Red Wi-Fi: ${badge(p.Estado_WiFi)}</li>
-                <li>🗄️ Centro de Cómputo / Rack: ${badge(p.Estado_Rack)}</li>
-                <li>🛒 Frente de Cajas (POS): ${badge(p.Estado_Cajas)}</li>
-                <li>💻 Equipos Móviles / Admin: ${badge(p.Estado_Equipos)}</li>
+                <li> Red Wi-Fi: ${badge(p.Estado_WiFi)}</li>
+                <li> Centro de Cómputo / Rack: ${badge(p.Estado_Rack)}</li>
+                <li> Frente de Cajas (POS): ${badge(p.Estado_Cajas)}</li>
+                <li> Equipos Móviles / Admin: ${badge(p.Estado_Equipos)}</li>
             </ul>
         </div>
         <p><b>Extintor:</b> ${p.Extintor_Estado} (${p.Extintor_Vencimiento || 'Sin fecha'}) | <b>Evidencias fotográficas:</b> ${p.Fotos_Count} foto(s)</p>
