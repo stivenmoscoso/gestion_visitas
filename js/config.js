@@ -12,3 +12,5 @@ export const TIENDAS_OFICIALES = [
 ];
 
 export const STORAGE_KEY = 'teknologia_visitas_v3';
+
+export const POWER_AUTOMATE_URL = 'https://default06614e3acf1d47ada25b7a11f05b1b.48.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/1a90738f8f0d49bbb88da92b303812cf/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=xqu680mJrG1btYKIUOJhP7aMVIpRmVF9xV-nYObLFkk';

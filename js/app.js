@@ -1,4 +1,4 @@
-import { TIENDAS_OFICIALES, STORAGE_KEY } from './config.js';
+import { TIENDAS_OFICIALES, STORAGE_KEY, POWER_AUTOMATE_URL } from './config.js';
 import { evaluarWiFi, evaluarRack, evaluarGrupoSelects, evaluarGlobal } from './semaforo.js';
 import { inicializarEvidencias, obtenerFotos, tieneFirma, obtenerFirmaBase64, limpiarFirma } from './evidencias.js';
 import { exportarExcel, generarHtmlCorreo, generarTextoPPT } from './entregables.js';
@@ -157,6 +157,23 @@ function guardarRegistro() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(hist));
         actualizarContador();
         mostrarToast(`✅ Visita ${payload.ID_Visita} guardada correctamente (${payload.Estado_Global}).`);
+
+        if (POWER_AUTOMATE_URL && POWER_AUTOMATE_URL.startsWith('http')) {
+            mostrarToast('⏳ Enviando informe a la nube...');
+            fetch(POWER_AUTOMATE_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+                .then(res => {
+                    if (res.ok) {
+                        mostrarToast(`✅ Informe ${payload.ID_Visita} enviado a OneDrive y correo.`);
+                    } else {
+                        mostrarToast('⚠️ Guardado local, pero falló el envío a Power Automate.', 'warn');
+                    }
+                })
+                .catch(() => mostrarToast('⚠️ Guardado local (sin conexión con Power Automate).', 'warn'));
+        }
     } catch (e) {
         mostrarToast('⚠️ Memoria local llena. Exporta a Excel para respaldar.', 'error');
     }
