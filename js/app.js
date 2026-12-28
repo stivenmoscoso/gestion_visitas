@@ -117,11 +117,15 @@ function construirPayload() {
         Notas_Encargado: document.getElementById('notas_encargado').value.trim(),
         Fotos_Count: fotos.length,
         Fotos_Categorias: fotos.map(f => f.categoria).join(', '),
-        Fotos_Data: [],
+        Fotos_Data: fotos.map(f => ({
+            categoria: f.categoria,
+            dataUrl: f.dataUrl,
+        })),
         Firmante_Tienda: document.getElementById('nombre_firma').value.trim(),
         Firma_Base64: obtenerFirmaBase64()
     };
 }
+
 function guardarRegistro() {
     const tienda = document.getElementById('tienda').value.trim();
     const ingeniero = (document.getElementById('nombre_ingeniero')?.value || '').trim();
