@@ -117,7 +117,7 @@ function construirPayload() {
         Notas_Encargado: document.getElementById('notas_encargado').value.trim(),
         Fotos_Count: fotos.length,
         Fotos_Categorias: fotos.map(f => f.categoria).join(', '),
-        Fotos_Data: fotosList.map(f => ({
+        Fotos_Data: fotos.map(f => ({
             categoria: f.categoria,
             dataUrl: f.dataUrl,
         })),
