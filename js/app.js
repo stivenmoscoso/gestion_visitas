@@ -37,6 +37,26 @@ function setBadge(id, estado) {
         (estado === 'CRÍTICO' ? 'bg-rose-500' : estado === 'ADVERTENCIA' ? 'bg-amber-400' : 'bg-emerald-500');
 }
 
+function obtenerTodosLosCampos() {
+    const datos = {};
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+        const clave = el.id || el.name;
+        if (!clave) return;
+
+        if (el.type === 'checkbox') {
+            datos[clave] = el.checked;
+        } else if (el.type === 'radio') {
+            if (el.checked) datos[clave] = el.value;
+        } else if (el.type === 'file') {
+            // Las fotos ya se envían aparte en Fotos_Data
+            return;
+        } else {
+            datos[clave] = el.value;
+        }
+    });
+    return datos;
+}
+
 function calcularTodo() {
     const eWifi = evaluarWiFi(
         tieneWifi,
@@ -92,8 +112,7 @@ function construirPayload() {
     const tienda = (document.getElementById('tienda').value || '').trim().toUpperCase();
     const fecha = document.getElementById('fecha').value;
 
-
-    return {
+    const payloadPrincipal = {
         ID_Visita: `VIS-${tienda || 'SIN'}-${fecha.replace(/-/g, '')}-${Date.now().toString().slice(-4)}`,
         Tienda: tienda,
         Fecha: fecha,
@@ -123,6 +142,11 @@ function construirPayload() {
         })),
         Firmante_Tienda: document.getElementById('nombre_firma').value.trim(),
         Firma_Base64: obtenerFirmaBase64()
+    };
+
+    return {
+        ...obtenerTodosLosCampos(),
+        ...payloadPrincipal
     };
 }
 
@@ -171,7 +195,7 @@ function guardarRegistro() {
             })
                 .then(res => {
                     if (res.ok) {
-                        mostrarToast(`✅ Informe ${payload.ID_Visita} enviado a OneDrive y correo.`);
+                        mostrarToast(`✅ Informe ${payload.ID_Visita} enviado a SharePoint y correo.`);
                     } else {
                         mostrarToast('⚠️ Guardado local, pero falló el envío a Power Automate.', 'warn');
                     }
