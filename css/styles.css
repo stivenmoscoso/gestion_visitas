@@ -3,7 +3,6 @@
 :root {
     --tk-navy: #0B1B54;
     --tk-navy-hover: #132873;
-    --tk-cyan: #0096C7;
     --tk-surface: #FFFFFF;
     --tk-surface-alt: #F8FAFC;
     --tk-bg: #F6F8FA;
@@ -18,7 +17,6 @@
 body.dark-mode {
     --tk-navy: #3B82F6;
     --tk-navy-hover: #2563EB;
-    --tk-cyan: #38BDF8;
     --tk-surface: #111827;
     --tk-surface-alt: #1F2937;
     --tk-bg: #0B0F19;
@@ -52,7 +50,6 @@ body {
 
 body.dark-mode .tk-header {
     background: rgba(11, 15, 25, 0.88);
-    border-bottom-color: var(--tk-border);
 }
 
 /* Tarjetas */

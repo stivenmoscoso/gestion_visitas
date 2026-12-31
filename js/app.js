@@ -45,8 +45,6 @@ function obtenerTodosLosCampos() {
 
         if (el.type === 'checkbox') {
             datos[clave] = el.checked;
-        } else if (el.type === 'radio') {
-            if (el.checked) datos[clave] = el.value;
         } else if (el.type === 'file') {
             // Las fotos ya se envían aparte en Fotos_Data
             return;

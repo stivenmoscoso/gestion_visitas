@@ -8,11 +8,6 @@ export function obtenerFotos() {
     return fotosRack;
 }
 
-export function limpiarFotos() {
-    fotosRack = [];
-    renderizarGaleria();
-}
-
 export function inicializarEvidencias() {
     const inputFoto = document.getElementById('input_foto_rack');
     if (inputFoto) {
@@ -71,12 +66,12 @@ function procesarFotos(event) {
     event.target.value = '';
 }
 
-export function eliminarFoto(id) {
+function eliminarFoto(id) {
     fotosRack = fotosRack.filter(f => f.id !== id);
     renderizarGaleria();
 }
 
-export function renderizarGaleria() {
+function renderizarGaleria() {
     const cont = document.getElementById('galeria_fotos_rack');
     const badge = document.getElementById('badge_fotos');
     if (badge) badge.innerText = fotosRack.length;
@@ -123,7 +118,6 @@ function redimensionarCanvas() {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 2.5;
 
     if (respaldo) {
         ctx.drawImage(respaldo, 0, 0, respaldo.width, respaldo.height, 0, 0, rect.width, rect.height);
@@ -153,7 +147,7 @@ function moverTrazo(e) {
     ctx.stroke();
 }
 
-export function actualizarEstadoFirma(ok) {
+function actualizarEstadoFirma(ok) {
     const b = document.getElementById('firma_estado');
     if (!b) return;
     b.innerText = ok ? '✓ Firma capturada' : 'Pendiente de firma';
